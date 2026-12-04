@@ -6,9 +6,12 @@ import 'pages/login_page.dart';
 import 'pages/register_page.dart';
 import 'pages/home/home_page.dart';
 import 'pages/detail_page.dart';
-import 'pages/home/bloc/home_bloc.dart';  // <-- добавь эту строку
+import 'pages/home/bloc/home_bloc.dart';
+
+import 'di/di.dart';
 
 void main() {
+  setupDI();  
   runApp(const MyApp());
 }
 
@@ -39,7 +42,7 @@ class MyApp extends StatelessWidget {
         Routes.login: (context) => const LoginPage(),
         Routes.register: (context) => const RegisterPage(),
         Routes.home: (context) => BlocProvider(
-          create: (_) => HomeBloc()..add(const LoadHomeData()),
+          create: (_) => getIt<HomeBloc>()..add(const LoadHomeData()),
           child: const HomePage(),
         ),
         Routes.detail: (context) => const DetailPage(),

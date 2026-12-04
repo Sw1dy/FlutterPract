@@ -1,12 +1,19 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:meta/meta.dart';
+import 'package:injectable/injectable.dart';
+
+import '../../../data/dbms_repository.dart';
 import '../../../models/dbms_item.dart';
 
 part 'home_event.dart';
 part 'home_state.dart';
 
+
+@injectable
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
-  HomeBloc() : super(const HomeInitial()) {
+  final DbmsRepository repository;
+
+  HomeBloc(this.repository) : super(const HomeInitial()) {
     on<LoadHomeData>(_onLoadHomeData);
   }
 
@@ -14,15 +21,15 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     LoadHomeData event,
     Emitter<HomeState> emit,
   ) async {
-    // 1. Переключаем состояние на "загрузка"
     emit(const HomeLoading());
 
     try {
-      await Future.delayed(const Duration(milliseconds: 1500));
-      emit(const HomeLoaded([])); 
+      // Реальный запрос к локальной БД через репозиторий
+      final items = await repository.getAllItems();
+      emit(HomeLoaded(items));
     } catch (e) {
-      // 4. Ошибка — передаём сообщение
-      emit(HomeError('Не удалось загрузить данные'));
+      debugPrint('Ошибка загрузки элементов справочника: $e');
+      emit(const HomeError('Не удалось загрузить данные'));
     }
   }
 }
