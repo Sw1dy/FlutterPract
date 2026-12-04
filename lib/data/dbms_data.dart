@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import '../models/dbms_item.dart';
 
 const List<DbmsItem> dbmsItems = [
   DbmsItem(
-    icon: Icons.data_object,
+    id: 1,
+    iconName: 'data_object',
     title: 'SQL',
     description: 'Стандартный язык запросов к реляционным СУБД',
     fullDescription: 'SQL (Structured Query Language) — декларативный язык '
@@ -23,7 +23,8 @@ const List<DbmsItem> dbmsItems = [
     logoAsset: 'assets/images/sql_logo.png',
   ),
   DbmsItem(
-    icon: Icons.storage,
+    id: 2,
+    iconName: 'storage',
     title: 'PostgreSQL',
     description: 'Объектно-реляционная СУБД с открытым исходным кодом',
     fullDescription: 'PostgreSQL — мощная объектно-реляционная система '
@@ -42,7 +43,8 @@ const List<DbmsItem> dbmsItems = [
     logoAsset: 'assets/images/postgres_logo.png',
   ),
   DbmsItem(
-    icon: Icons.memory,
+    id: 3,
+    iconName: 'memory',
     title: 'Redis',
     description: 'Высокопроизводительная СУБД типа «ключ-значение»',
     fullDescription: 'Redis (Remote Dictionary Server) — '

@@ -6,6 +6,7 @@ import '../../models/dbms_item.dart';
 import '../../routes.dart';
 import '../profile_page.dart';
 import 'bloc/home_bloc.dart';
+import '../../widgets/dbms_icons.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -75,7 +76,7 @@ class HomeContent extends StatelessWidget {
       ),
       child: ListTile(
         leading: Icon(
-          item.icon,
+          dbmsIcon(item.iconName),   // было: item.icon
           color: const Color(0xFF1565C0),
           size: 32,
         ),

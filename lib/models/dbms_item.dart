@@ -1,17 +1,17 @@
-import 'package:flutter/material.dart';
-
 class DbmsItem {
-  final IconData icon;
+  final int id;
   final String title;
   final String description;
   final String fullDescription;
-  final String logoAsset;
+  final String logoAsset; // путь к изображению в assets (требование задания)
+  final String iconName; // имя иконки для UI-слоя
 
   const DbmsItem({
-    required this.icon,
+    required this.id,
     required this.title,
     required this.description,
     required this.fullDescription,
     required this.logoAsset,
+    required this.iconName,
   });
 }

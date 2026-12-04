@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/dbms_item.dart';
+import '../widgets/dbms_icons.dart';
 
 class DetailPage extends StatelessWidget {
   const DetailPage({super.key});
@@ -34,7 +35,7 @@ class DetailPage extends StatelessWidget {
                     fit: BoxFit.contain,
                     errorBuilder: (context, error, stackTrace) {
                       return Icon(
-                        item.icon,
+                        dbmsIcon(item.iconName),   // было: item.icon
                         size: 90,
                         color: const Color(0xFF1565C0),
                       );
