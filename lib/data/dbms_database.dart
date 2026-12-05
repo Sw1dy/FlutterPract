@@ -4,8 +4,7 @@ import 'package:injectable/injectable.dart';
 
 part 'dbms_database.g.dart';
 
-/// Таблица элементов справочника СУБД.
-/// @DataClassName защищает от конфликта имён с доменной моделью DbmsItem.
+
 @DataClassName('DbmsItemRow')
 class DbmsItems extends Table {
   IntColumn get id => integer().autoIncrement()();
@@ -39,7 +38,7 @@ class AppDatabase extends _$AppDatabase {
           // Создаём все таблицы
           await m.createAll();
 
-          // Начальное заполнение — бывшие моковые данные из dbms_data.dart
+        
           await batch((b) {
             b.insertAll(dbmsItems, [
               DbmsItemsCompanion.insert(

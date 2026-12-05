@@ -3,7 +3,7 @@ class DbmsItem {
   final String title;
   final String description;
   final String fullDescription;
-  final String logoAsset; // путь к изображению в assets (требование задания)
+  final String logoAsset; 
   final String iconName; // имя иконки для UI-слоя
 
   const DbmsItem({
