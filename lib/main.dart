@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'routes.dart';
+
+import 'di/di.dart';
+import 'pages/detail_page.dart';
+import 'pages/home/bloc/home_bloc.dart';
+import 'pages/home/home_page.dart';
 import 'pages/loading_page.dart';
 import 'pages/login_page.dart';
 import 'pages/register_page.dart';
-import 'pages/home/home_page.dart';
-import 'pages/detail_page.dart';
-import 'pages/home/bloc/home_bloc.dart';
-
-import 'di/di.dart';
+import 'routes.dart';
+import 'theme/app_theme.dart';
+import 'theme/theme_cubit.dart';
 
 void main() {
-  setupDI();  
+  setupDI();
   runApp(const MyApp());
 }
 
@@ -20,33 +22,30 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'СУБД',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        scaffoldBackgroundColor: Colors.white,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF1565C0),
-        ),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.white,
-          foregroundColor: Colors.black,
-          elevation: 0,
-          centerTitle: true,
-        ),
+    return BlocProvider(
+      create: (_) => getIt<ThemeCubit>(),
+      child: BlocBuilder<ThemeCubit, ThemeMode>(
+        builder: (context, themeMode) {
+          return MaterialApp(
+            title: 'СУБД',
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.light,
+            darkTheme: AppTheme.dark,
+            themeMode: themeMode,
+            initialRoute: Routes.loading,
+            routes: {
+              Routes.loading: (context) => const LoadingPage(),
+              Routes.login: (context) => const LoginPage(),
+              Routes.register: (context) => const RegisterPage(),
+              Routes.home: (context) => BlocProvider(
+                create: (_) => getIt<HomeBloc>()..add(const LoadHomeData()),
+                child: const HomePage(),
+              ),
+              Routes.detail: (context) => const DetailPage(),
+            },
+          );
+        },
       ),
-      initialRoute: Routes.loading,
-      routes: {
-        Routes.loading: (context) => const LoadingPage(),
-        Routes.login: (context) => const LoginPage(),
-        Routes.register: (context) => const RegisterPage(),
-        Routes.home: (context) => BlocProvider(
-          create: (_) => getIt<HomeBloc>()..add(const LoadHomeData()),
-          child: const HomePage(),
-        ),
-        Routes.detail: (context) => const DetailPage(),
-      },
     );
   }
 }

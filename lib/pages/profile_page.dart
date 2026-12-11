@@ -11,8 +11,9 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> {
   final _formKey = GlobalKey<FormState>();
-  final _nameController =
-      TextEditingController(text: 'Породин Никита Анатольевич');
+  final _nameController = TextEditingController(
+    text: 'Породин Никита Анатольевич',
+  );
   final _emailController = TextEditingController(text: 'test123@mail.ru');
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
@@ -29,9 +30,9 @@ class _ProfilePageState extends State<ProfilePage> {
   void _save() {
     if (_formKey.currentState?.validate() ?? false) {
       FocusScope.of(context).unfocus();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Данные профиля сохранены')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Данные профиля сохранены')));
     }
   }
 
@@ -90,13 +91,6 @@ class _ProfilePageState extends State<ProfilePage> {
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.black,
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
                   onPressed: _save,
                   child: const Text('Сохранить'),
                 ),

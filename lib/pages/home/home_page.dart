@@ -2,8 +2,10 @@ import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../models/dbms_item.dart';
 import '../../routes.dart';
+import '../../theme/theme_toggle_action.dart';
 import '../profile_page.dart';
 import 'bloc/home_bloc.dart';
 import '../../widgets/dbms_icons.dart';
@@ -24,17 +26,13 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(_titles[_selectedIndex]),
+        actions: const [ThemeToggleAction()],
       ),
       body: IndexedStack(
         index: _selectedIndex,
-        children: const [
-          HomeContent(),
-          ProfilePage(),
-        ],
+        children: const [HomeContent(), ProfilePage()],
       ),
       bottomNavigationBar: NavigationBar(
-        backgroundColor: Colors.blue.shade50,
-        indicatorColor: Colors.blue.shade100,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         selectedIndex: _selectedIndex,
         onDestinationSelected: (index) {
@@ -69,42 +67,28 @@ class HomeContent extends StatelessWidget {
       defaultTargetPlatform == TargetPlatform.linux;
 
   Widget _buildCard(BuildContext context, DbmsItem item) {
+    final colors = Theme.of(context).colorScheme;
     return Card(
-      elevation: 3,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
       child: ListTile(
-        leading: Icon(
-          dbmsIcon(item.iconName),   // было: item.icon
-          color: const Color(0xFF1565C0),
-          size: 32,
-        ),
+        leading: Icon(dbmsIcon(item.iconName), color: colors.primary, size: 32),
         title: Text(
           item.title,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 16,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
         ),
         subtitle: Text(item.description),
-        trailing: const Icon(
+        trailing: Icon(
           Icons.arrow_forward_ios,
-          color: Colors.grey,
+          color: colors.onSurfaceVariant,
           size: 16,
         ),
         onTap: () {
-          Navigator.pushNamed(
-            context,
-            Routes.detail,
-            arguments: item,
-          );
+          Navigator.pushNamed(context, Routes.detail, arguments: item);
         },
       ),
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(ColorScheme colors) {
     return Container(
       padding: const EdgeInsets.all(16.0),
       child: Column(
@@ -112,19 +96,19 @@ class HomeContent extends StatelessWidget {
         children: [
           const Text(
             'Что такое СУБД?',
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-              color: Colors.black87,
-            ),
+            style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 10),
-          const Text(
+          Text(
             'СУБД (система управления базами данных) — это программное '
             'обеспечение, которое позволяет создавать, хранить, изменять и '
             'извлекать данные из баз данных, а также контролировать доступ '
             'и обеспечивать целостность и безопасность данных.',
-            style: TextStyle(fontSize: 16, height: 1.5, color: Colors.black54),
+            style: TextStyle(
+              fontSize: 16,
+              height: 1.5,
+              color: colors.onSurfaceVariant,
+            ),
           ),
           const SizedBox(height: 20),
           SizedBox(
@@ -146,12 +130,12 @@ class HomeContent extends StatelessWidget {
                       fit: BoxFit.contain,
                       errorBuilder: (context, error, stackTrace) {
                         return Container(
-                          color: const Color(0xFFE3F2FD),
-                          child: const Center(
+                          color: colors.primaryContainer,
+                          child: Center(
                             child: Icon(
                               Icons.storage,
                               size: 48,
-                              color: Color(0xFF1565C0),
+                              color: colors.onPrimaryContainer,
                             ),
                           ),
                         );
@@ -169,31 +153,24 @@ class HomeContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     final double verticalSpacing = _isDesktopOrWeb ? 20 : 10;
 
     return BlocBuilder<HomeBloc, HomeState>(
       builder: (context, state) {
         switch (state) {
           case HomeInitial():
-            return const Center(
-              child: Text('Данные еще не загружены'),
-            );
+            return const Center(child: Text('Данные еще не загружены'));
 
           case HomeLoading():
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
 
           case HomeError(:final message):
-            return Center(
-              child: Text(message),
-            );
+            return Center(child: Text(message));
 
           case HomeLoaded(:final items):
             if (items.isEmpty) {
-              return const Center(
-                child: Text('Список пуст'),
-              );
+              return const Center(child: Text('Список пуст'));
             }
             return Column(
               children: [
@@ -204,7 +181,7 @@ class HomeContent extends StatelessWidget {
                       return SingleChildScrollView(
                         child: Column(
                           children: [
-                            _buildHeader(),
+                            _buildHeader(colors),
                             if (isWide)
                               GridView.builder(
                                 shrinkWrap: true,
@@ -215,11 +192,11 @@ class HomeContent extends StatelessWidget {
                                 ),
                                 gridDelegate:
                                     SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 2,
-                                  crossAxisSpacing: 16.0,
-                                  mainAxisSpacing: verticalSpacing,
-                                  mainAxisExtent: 100,
-                                ),
+                                      crossAxisCount: 2,
+                                      crossAxisSpacing: 16.0,
+                                      mainAxisSpacing: verticalSpacing,
+                                      mainAxisExtent: 100,
+                                    ),
                                 itemCount: items.length,
                                 itemBuilder: (context, index) =>
                                     _buildCard(context, items[index]),
@@ -244,15 +221,23 @@ class HomeContent extends StatelessWidget {
                     },
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.all(16.0),
+                Padding(
+                  padding: const EdgeInsets.all(16.0),
                   child: Row(
                     children: [
-                      Icon(Icons.person_outline, color: Colors.grey),
-                      SizedBox(width: 10),
-                      Text(
-                        'ИКБО-62-23: Породин Никита Анатольевич',
-                        style: TextStyle(fontSize: 14, color: Colors.black54),
+                      Icon(
+                        Icons.person_outline,
+                        color: colors.onSurfaceVariant,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          'ИКБО-62-23: Породин Никита Анатольевич',
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
                       ),
                     ],
                   ),

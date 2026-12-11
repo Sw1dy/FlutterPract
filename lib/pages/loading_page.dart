@@ -27,18 +27,11 @@ class _LoadingPageState extends State<LoadingPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: const [
-            Icon(
-              Icons.storage,
-              size: 100,
-              color: Color(0xFF1565C0),
-            ),
+            Icon(Icons.storage, size: 100),
             SizedBox(height: 20),
             Text(
               'СУБД',
-              style: TextStyle(
-                fontSize: 32,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 40),
             CircularProgressIndicator(),

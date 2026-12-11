@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/dbms_item.dart';
+import '../theme/theme_toggle_action.dart';
 import '../widgets/dbms_icons.dart';
 
 class DetailPage extends StatelessWidget {
@@ -10,10 +11,12 @@ class DetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     // Достаём элемент, переданный через arguments при pushNamed
     final item = ModalRoute.of(context)!.settings.arguments as DbmsItem;
+    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(item.title),
+        actions: const [ThemeToggleAction()],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
@@ -25,7 +28,7 @@ class DetailPage extends StatelessWidget {
                 height: 180,
                 width: 180,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE3F2FD),
+                  color: colors.primaryContainer,
                   borderRadius: BorderRadius.circular(24),
                 ),
                 child: ClipRRect(
@@ -35,9 +38,9 @@ class DetailPage extends StatelessWidget {
                     fit: BoxFit.contain,
                     errorBuilder: (context, error, stackTrace) {
                       return Icon(
-                        dbmsIcon(item.iconName),   // было: item.icon
+                        dbmsIcon(item.iconName),
                         size: 90,
-                        color: const Color(0xFF1565C0),
+                        color: colors.onPrimaryContainer,
                       );
                     },
                   ),
@@ -47,28 +50,24 @@ class DetailPage extends StatelessWidget {
             const SizedBox(height: 24),
             Text(
               item.title,
-              style: const TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                color: Colors.black87,
-              ),
+              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             Text(
               item.description,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
-                color: Color(0xFF1565C0),
+                color: colors.primary,
               ),
             ),
             const SizedBox(height: 16),
             Text(
               item.fullDescription,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 16,
                 height: 1.5,
-                color: Colors.black54,
+                color: colors.onSurfaceVariant,
               ),
             ),
           ],

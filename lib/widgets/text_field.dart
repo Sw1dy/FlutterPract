@@ -8,7 +8,8 @@ class CustomTextFormField extends StatefulWidget {
   final String hintText;
   final Widget prefixIcon;
   final TextEditingController controller;
-  final TextEditingController? passwordController; // Для проверки подтверждения пароля
+  final TextEditingController?
+  passwordController; // Для проверки подтверждения пароля
 
   const CustomTextFormField({
     super.key,
@@ -55,7 +56,8 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
         }
         break;
       case InputFieldType.confirmPassword:
-        if (widget.passwordController != null && value != widget.passwordController!.text) {
+        if (widget.passwordController != null &&
+            value != widget.passwordController!.text) {
           return "Пароли не совпадают";
         }
         break;
@@ -65,7 +67,8 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
 
   @override
   Widget build(BuildContext context) {
-    final isPassword = widget.inputType == InputFieldType.password ||
+    final isPassword =
+        widget.inputType == InputFieldType.password ||
         widget.inputType == InputFieldType.confirmPassword;
 
     return TextFormField(
@@ -74,17 +77,9 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       keyboardType: widget.inputType == InputFieldType.email
           ? TextInputType.emailAddress
           : TextInputType.text,
-      style: const TextStyle(
-        color: Color(0xFF192252),
-        fontWeight: FontWeight.w400,
-      ),
       validator: _validator,
       decoration: InputDecoration(
         labelText: widget.labelText,
-        labelStyle: const TextStyle(
-          color: Color(0xFF424F7B),
-          fontSize: 16,
-        ),
         hintText: widget.hintText,
         prefixIcon: widget.prefixIcon,
         suffixIcon: isPassword
@@ -97,20 +92,6 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
                 },
               )
             : null,
-        enabledBorder: OutlineInputBorder(
-          borderSide: const BorderSide(
-            color: Color(0xFF424F7B),
-            width: 2.0,
-          ),
-          borderRadius: BorderRadius.circular(10.0),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderSide: const BorderSide(
-            color: Color(0xFF424F7B),
-            width: 2.0,
-          ),
-          borderRadius: BorderRadius.circular(10.0),
-        ),
       ),
     );
   }
